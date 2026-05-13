@@ -1,26 +1,30 @@
 # Programa: Cajero automático
+# En este programa el usuario puede consultar su saldo,
+# depositar dinero, retirar dinero y salir del sistema.
 
-print("¡Hola! Bienvenido a mi programa de Cajero Automático ")
+# Le doy la bienvenida al usuario.
+print("Hola, bienvenido a mi programa de Cajero Automático.")
 nombre = input("Por favor, ingresa tu nombre: ")
 
+# Saludo al usuario y explico para qué sirve el programa.
 print("Mucho gusto,", nombre)
 print("Con este programa podrás consultar tu saldo, depositar dinero y retirar dinero.")
 
-# Saldo inicial
+# Saldo inicial de la cuenta.
 saldo = 1000
 
-# Variable donde se guardará el historial de operaciones
+# Variable donde guardaré el historial de operaciones.
 historial = ""
 
-# Variable para guardar la opción del usuario
+# Variable que controla el menú.
 opcion = 0
 
-# Variable para contar cuántas operaciones se realizaron
+# Variable para contar cuántas operaciones realizó el usuario.
 contador = 0
 
 print("Tu cuenta tiene un saldo inicial de $1000.")
 
-# El menú se repite hasta que el usuario elija salir
+# El menú se repite hasta que el usuario elija salir.
 while opcion != 4:
 
     print(" MENÚ DEL CAJERO ")
@@ -29,50 +33,53 @@ while opcion != 4:
     print("3. Retirar dinero")
     print("4. Salir del programa")
 
+    # Pido la opción al usuario.
     opcion = int(input("Ingresa una opción: "))
 
-    # Consultar saldo
+    # Opción 1: Consultar saldo.
     if opcion == 1:
         print(nombre + ", tu saldo actual es de: $", saldo)
 
-        historial = historial + "Consultó el saldo."
+        historial = historial + "Consultó el saldo. "
         contador = contador + 1
 
-    # Depositar dinero
+    # Opción 2: Depositar dinero.
     elif opcion == 2:
         deposito = float(input("Ingresa el valor a depositar: $"))
 
-        # En este paso todavía no se agregan validaciones
-        saldo = saldo + deposito
+        if deposito > 0:
+            saldo = saldo + deposito
+            print("Depósito realizado con éxito.")
+            print("Tu nuevo saldo es de: $", saldo)
 
-        print("Depósito realizado con éxito.")
-        print("Tu nuevo saldo es de: $", saldo)
+            historial = historial + "Depositó $" + str(deposito) + ". "
+            contador = contador + 1
+        else:
+            print("El valor ingresado no es válido.")
 
-        historial = historial + "Depositó $" + str(deposito) + "."
-        contador = contador + 1
-
-    # Retirar dinero
+    # Opción 3: Retirar dinero.
     elif opcion == 3:
         retiro = float(input("Ingresa el valor a retirar: $"))
 
-        # En este paso todavía no se agregan validaciones
-        saldo = saldo - retiro
+        if retiro > 0 and retiro <= saldo:
+            saldo = saldo - retiro
+            print("Retiro realizado con éxito.")
+            print("Tu nuevo saldo es de: $", saldo)
 
-        print("Retiro realizado con éxito.")
-        print("Tu nuevo saldo es de: $", saldo)
+            historial = historial + "Retiró $" + str(retiro) + ". "
+            contador = contador + 1
+        else:
+            print("Saldo insuficiente o valor inválido.")
 
-        historial = historial + "Retiró $" + str(retiro) + "."
-        contador = contador + 1
-
-    # Salir del programa
+    # Opción 4: Salir.
     elif opcion == 4:
         print("Gracias por usar este cajero automático,", nombre + ".")
 
-    # Opción inválida
+    # Opción inválida.
     else:
         print("La opción ingresada no es válida.")
 
-# Mostrar historial al final
+# Mostrar el historial de operaciones.
 print(" HISTORIAL DE OPERACIONES ")
 
 if historial == "":
@@ -80,12 +87,13 @@ if historial == "":
 else:
     print(historial)
 
-# Mostrar el número de operaciones usando un ciclo for
+# Mostrar el total de operaciones usando un ciclo for.
 print("Número de operaciones realizadas:")
 
 for i in range(contador):
     print("Operación", i + 1)
 
-# Mostrar saldo final y despedida
+
 print("Saldo final de la cuenta: $", saldo)
-print("Hasta luego,", nombre + ". ¡Vuelve pronto!")
+
+print("Hasta luego,", nombre + ".")
