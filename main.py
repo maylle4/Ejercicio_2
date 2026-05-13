@@ -3,7 +3,7 @@
 # depositar dinero, retirar dinero y salir del sistema.
 
 # Le doy la bienvenida al usuario.
-print("Hola, bienvenido a mi programa de Cajero Automático.")
+print("Hello, bienvenido a mi programa de Cajero Automático.")
 nombre = input("Por favor, ingresa tu nombre: ")
 
 # Saludo al usuario y explico para qué sirve el programa.
